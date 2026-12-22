@@ -1,0 +1,65 @@
+// Incorporar solo en STAGING. Conserva el informe V1 y no repite cancelaciones.
+function sinEventoActivoAutomatico_(r) {
+  const inicio=Number(r.cita);
+  if(!Number.isFinite(inicio)||inicio<=0||!r.eventId)throw new Error('Índice no verificable.');
+  return calendario_().getEvents(new Date(inicio),new Date(inicio+600000)).every(e=>e.getId()!==r.eventId);
+}
+function consultarContinuacionAutomaticaStaging() {
+  exigirPropietario_();exigirStaging_();
+  const raw=PropertiesService.getScriptProperties().getProperty('STAGING_AUTO_CONT_V1');
+  const r=raw?JSON.parse(raw):{tipo:'CONTINUACION_AUTOMATICO_STAGING',estado:'SIN_EJECUTAR',ok:false};
+  Logger.log(JSON.stringify(r));return r;
+}
+function continuarPruebasAutomaticasStaging() {
+  exigirPropietario_();exigirStaging_();
+  const lock=LockService.getUserLock();
+  if(!lock.tryLock(1000))throw new Error('Suite en uso. Consulte el resultado.');
+  try {
+    const props=PropertiesService.getScriptProperties();
+    if(props.getProperty('STAGING_AUTO_CONT_V1'))return consultarContinuacionAutomaticaStaging();
+    const raw=props.getProperty('STAGING_AUTOMATICO_V1');
+    if(!raw)throw new Error('Falta el informe original.');
+    const previo=JSON.parse(raw);
+    const nombres=['CREAR_PENDIENTE','REINTENTO_SIN_DUPLICADO','DATOS_DISTINTOS_RECHAZADOS','TOKEN_INCORRECTO_RECHAZADO','APROBACION_CLINICA','NO_REPETIR_APROBACION','CAMBIO_CLIENTE_PENDIENTE','ENLACES_ANTIGUOS_RECHAZADOS','CAMBIO_CLINICA_PENDIENTE','ACEPTAR_PROPUESTA_NO_APRUEBA','APROBAR_PROPUESTA'];
+    if(previo.tipo!=='AUTOMATICO_STAGING'||previo.version!==1||previo.estado!=='DETENIDA'||previo.pasoEnCurso!=='RECHAZO_CLIENTE_CANCELA'||!Array.isArray(previo.casos)||previo.casos.length!==12||!nombres.every((n,i)=>previo.casos[i].caso===n&&previo.casos[i].ok===true)||previo.casos[11].caso!=='RECHAZO_CLIENTE_CANCELA'||previo.casos[11].ok!==false)throw new Error('El informe no corresponde a esta continuación.');
+    if(!Array.isArray(previo.fechas)||previo.fechas.length!==3||!previo.fechas.every(f=>/^\d{4}-\d{2}-\d{2}$/.test(f))||previo.hora!=='11:00')throw new Error('Plan original no compatible.');
+    const cita=parsearFechaHora_(previo.fechas[2],previo.hora).getTime();
+    const candidatos=indices_().filter(r=>/^auto_[a-f0-9]{32}$/i.test(r.requestId||'')&&Number(r.cita)===cita);
+    if(candidatos.length!==1||candidatos[0].estado!=='CANCELADA'||candidatos[0].pacienteToken||!sinEventoActivoAutomatico_(candidatos[0]))throw new Error('No se puede verificar una única cancelación. Conservar evidencia.');
+    if(tratamiento_('PRUEBA STAGING A').duracionMin!==10)throw new Error('Duración de pruebas no compatible.');
+    if(MailApp.getRemainingDailyQuota()<3)throw new Error('Se requieren tres destinatarios de cuota.');
+    const informe={tipo:'CONTINUACION_AUTOMATICO_STAGING',estado:'EN_CURSO',ok:false,informeOriginalConservado:true,cancelacionVerificadaPorEstadoYAgenda:true,cancelacionRepetida:false,maxReservasAdicionales:1,correosAdicionalesPrevistos:3,recepcionCorreoVerificada:false,casos:[]};
+    const guardar=()=>props.setProperty('STAGING_AUTO_CONT_V1',JSON.stringify(informe));
+    guardar(); // No existe reinicio; una interrupción conserva el bloqueo persistente.
+    let id='';const inicioSuite=Date.now();
+    function paso(nombre,cuota,accion){
+      if(Date.now()-inicioSuite>120000)throw new Error('PLAZO');
+      exigirStaging_();
+      if(MailApp.getRemainingDailyQuota()<cuota)throw new Error('CUOTA');
+      informe.pasoEnCurso=nombre;guardar();
+      if(accion()!==true)throw new Error('ASERCION');
+      informe.casos.push({caso:nombre,ok:true});delete informe.pasoEnCurso;guardar();
+    }
+    try {
+      paso('HUECO_CANCELADO_LIBRE',0,()=>horasBloqueadas_(previo.fechas[2],'PRUEBA STAGING A','prueba-1').libres.includes(previo.hora));
+      paso('SEGUNDA_SOLICITUD',2,()=>{
+        const d={nombre:'PRUEBA AUTOMATICA 2',telefono:'600000000',email:props.getProperty('STAGING_EMAIL'),tratamiento:'PRUEBA STAGING A',profesional:'prueba-1',fecha:previo.fechas[0],hora:previo.hora,website:'',requestId:'auto_cont_'+Utilities.getUuid().replace(/-/g,'')};
+        const salida=JSON.parse(doPost({parameter:d}).getContent());id=salida.id;
+        if(!salida.ok||!salida.aviso_enviado)return false;
+        const r=buscarReserva_(id),inicio=parsearFechaHora_(d.fecha,d.hora).getTime();
+        return !!(r&&r.evento&&r.registro.estado==='PENDIENTE'&&r.evento.getStartTime().getTime()===inicio&&r.evento.getEndTime().getTime()-inicio===600000&&r.evento.getTag('profesional')==='prueba-1');
+      });
+      paso('RECHAZO_CLINICA',1,()=>{
+        const r=buscarReserva_(id);
+        if(!r||!procesarAccion(id,r.registro.token,'rechazar','PRUEBA AUTOMATICA').ok)return false;
+        const despues=buscarReserva_(id);
+        return !!(despues&&despues.registro.estado==='RECHAZADA'&&!despues.registro.pacienteToken&&sinEventoActivoAutomatico_(despues.registro));
+      });
+      informe.estado='COMPLETADA';informe.ok=true;informe.recorridoCompletadoConVerificacionPosterior=true;
+    } catch(e){
+      informe.estado='DETENIDA';informe.casos.push({caso:informe.pasoEnCurso||'PREPARACION',ok:false});
+      informe.error='Conservar evidencias y consultar ejecuciones en privado. No repetir ni borrar propiedades.';
+    }
+    informe.duracionMs=Date.now()-inicioSuite;guardar();Logger.log(JSON.stringify(informe));return informe;
+  } finally {lock.releaseLock();}
+}

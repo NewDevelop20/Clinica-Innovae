@@ -45,3 +45,13 @@ posterior confirmó CANCELADA, permiso revocado y ausencia en agenda, aunque la
 consulta por ID devuelve un objeto. Está preparada una continuación de tres pasos,
 pero NO hay resultado real recibido. La tarea inicial es configurar y respaldar,
 no subir código ni repetir las pruebas.
+
+
+## Extensión expresa para TAREA-004
+
+Con autorización posterior del usuario se publica un único adjunto de código
+preparado en Cloud, sin secretos, en `adjuntos/Continuacion-automatica-STAGING-v1.txt`.
+No es fuente descargada del proyecto Google. Esta excepción permite transportarlo
+al agente local; no permite publicar respaldos o código privado de Google ni
+amplía otras tareas. TAREA-004 autoriza explícitamente su incorporación en staging
+y la ejecución acotada de una continuación, sin producción ni despliegues.
