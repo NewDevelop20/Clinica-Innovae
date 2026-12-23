@@ -1,6 +1,6 @@
 # Comprobación de valoración previa y antecedentes
 
-Estado: reglas funcionales recibidas; integración con el historial NO implementada.
+Estado: reglas funcionales recibidas; se adopta comprobación manual por la clínica. No se integra un programa de gestión en esta fase.
 Alcance actual: primera tabla de medicina estética. No se conecta a registros reales,
 no se accede a pacientes ni se cambia la agenda o el despliegue en esta preparación.
 
@@ -35,13 +35,13 @@ revisión. La existencia de antecedentes internos tampoco confirma automáticame
 aptitud médica ni una cita: la clínica conserva la aprobación de las solicitudes.
 No se establece aquí una vigencia temporal inventada para valoraciones antiguas.
 
-## Integración que falta
+## Comprobación manual elegida
 
-Identificar el programa o soporte que guarda el historial, su mecanismo de consulta
-y cómo la clínica verifica identidad, tratamiento y valoración realizada. Solo
-entonces se podrá decidir si la comprobación será manual o una consulta autenticada.
-No asumir Google Sheets, base SQL ni acceso disponible a partir de la existencia
-de datos. No importar historias clínicas al repositorio o al formulario público.
+El usuario aclara después que actualmente no dispone de ese programa y lo deja para
+más adelante. La clínica comprobará los antecedentes y la valoración de forma
+manual antes de confirmar el tratamiento. La integración con un CRM/base de datos
+queda fuera de esta fase. No importar historias clínicas al repositorio o al
+formulario público. TAREA-006 prepara la implementación y sus pruebas simuladas.
 
 El formulario podrá recoger si es primera visita y si el tratamiento anterior fue
 en Innovae o fuera; esas declaraciones orientan el recorrido, no acreditan el
