@@ -95,7 +95,7 @@ Código integrado conservado en Cloud: commit `10c5aaf` de la rama local
 No se han publicado esos commits de código ni integrado main.
 
 Se publica únicamente este informe y
-`adjuntos/TAREA-007-integracion-cloud-final.patch`, un diff revisable del código
+`adjuntos/TAREA-007-integracion-cloud-final.json`, un JSON que conserva el campo `patch` con el diff revisable del código
 integrado, pruebas y documentación. No es fuente privada completa descargada de
 Google. Se revisó que no contiene una URL privada de Apps Script ni correo personal
 literal; los identificadores de los mocks son ficticios.
