@@ -1,0 +1,154 @@
+{
+  "tarea": "TAREA-007",
+  "estado": "PARCIAL_NO_DESPLEGABLE",
+  "nota": "Aplicar solo LOCAL en copia separada. Backend probado sobre wrappers de staging históricos, no portado al Code.gs público. Perfil activo exclusivamente LOCAL_FIXTURE. No enviar a Google.",
+  "backend": {
+    "reemplazos": [
+      {
+        "antes": "    nombre: txt(raw[C.nombre]).slice(0, 100),",
+        "despues": "    antecedente: ['nunca','innovae','otra_clinica','no_acreditado'].includes(txt(raw.antecedente)) ? txt(raw.antecedente) : 'no_acreditado',\n    nombre: txt(raw[C.nombre]).slice(0, 100),"
+      },
+      {
+        "antes": "primeraVisita: ['true', 'sí', 'si', 'on', '1', 'yes'].indexOf(pv) > -1,",
+        "despues": "primeraVisita: ['true', 'sí', 'si', 'on', '1', 'yes'].includes(pv) ? true : ['false','no','0'].includes(pv) ? false : null,"
+      },
+      {
+        "antes": "    const d = leerDatos_(e);",
+        "despues": "    const d = leerDatos_(e);\n    const derivacion = errorValoracion_(d);\n    if (derivacion) return respuestaReserva_(derivacion,e);\n    if (orientacionValoracion_(d).profesionales.length === 1) d.profesional = 'doctor';"
+      },
+      {
+        "antes": "function validarReserva_(d, inicio) {",
+        "despues": "function validarReserva_(d, inicio) {\n  const derivacion = errorValoracion_(d);\n  if (derivacion) return derivacion.error;"
+      },
+      {
+        "antes": "    const cal = calendario_();\n\n    // Comprobación",
+        "despues": "    if (orientacionValoracion_(d).profesionales.length === 1) d.profesional = 'doctor';\n    const cal = calendario_();\n\n    // Comprobación"
+      },
+      {
+        "antes": "      guardarIndice_(registro);",
+        "despues": "      registro.valoracion = {declaracion:d.antecedente, primeraVisita:d.primeraVisita, motivo:orientacionValoracion_(d).motivo, comprobacion:null};\n      guardarIndice_(registro);"
+      },
+      {
+        "antes": "'hora','primeraVisita','comentarios'",
+        "despues": "'hora','primeraVisita','antecedente','comentarios'"
+      },
+      {
+        "antes": "function horasBloqueadas_(fecha, tratamiento, profesional, excluirEventoId) {",
+        "despues": "function horasBloqueadas_(fecha, tratamiento, profesional, excluirEventoId, contexto) {\n  contexto = contexto || {antecedente:'no_acreditado',primeraVisita:true};\n  const dFlujo = Object.assign({},contexto,{tratamiento:tratamiento,profesional:profesional});\n  const errorFlujo = errorValoracion_(dFlujo);\n  if (errorFlujo) return errorFlujo;\n  if (orientacionValoracion_(dFlujo).profesionales.length === 1) profesional = 'doctor';"
+      },
+      {
+        "antes": "const d={nombre:'Consulta',telefono:'600000000',tratamiento:tratamiento,profesional:profesional,hora:hora};",
+        "despues": "const d=Object.assign({},contexto,{nombre:'Consulta',telefono:'600000000',tratamiento:tratamiento,profesional:profesional,hora:hora});"
+      },
+      {
+        "antes": "horasBloqueadas_(p.disponibilidad, p.tratamiento || '', p.profesional || '')",
+        "despues": "horasBloqueadas_(p.disponibilidad, p.tratamiento || '', p.profesional || '', null, {antecedente:p.antecedente,primeraVisita:p.primeraVisita !== 'false'})"
+      },
+      {
+        "antes": "function procesarAccionInterno_(id, token, accion, mensaje, fecha, hora) {",
+        "despues": "function procesarAccionInterno_(id, token, accion, mensaje, fecha, hora, comprobacion) {"
+      },
+      {
+        "antes": "    if (accion === 'confirmar') {",
+        "despues": "    if (accion === 'confirmar') {\n      const errorFlujo = validarValoracionGuardada_(r);\n      if (errorFlujo) return {ok:false,texto:errorFlujo};\n      if (tratamiento_(d.tratamiento).valoracionPrevia) {\n        if (comprobacion !== true) return {ok:false,texto:'Compruebe explícitamente la valoración y el antecedente aplicables antes de confirmar.'};\n        r.registro.valoracion.comprobacion = {verificada:true,fecha:Date.now(),via:'gestion_administrativa'};\n      }"
+      },
+      {
+        "antes": "function procesarAccion(id,token,accion,mensaje,fecha,hora) {exigirStaging_();return procesarAccionInterno_(id,token,accion,mensaje,fecha,hora);}",
+        "despues": "function procesarAccion(id,token,accion,mensaje,fecha,hora,comprobacion) {exigirStaging_();return procesarAccionInterno_(id,token,accion,mensaje,fecha,hora,comprobacion);}"
+      },
+      {
+        "antes": "const d=Object.assign({},r.datos,{profesional:ev.getTag('profesional'),hora:String(hora)});",
+        "despues": "const d=Object.assign({},r.datos,contextoValoracion_(r),{profesional:ev.getTag('profesional'),hora:String(hora)});"
+      },
+      {
+        "antes": "r.registro.cita=nuevo.getTime();r.registro.estado='PENDIENTE';",
+        "despues": "r.registro.cita=nuevo.getTime();r.registro.estado='PENDIENTE';\n      if (r.registro.valoracion) r.registro.valoracion.comprobacion=null;"
+      },
+      {
+        "antes": "horasBloqueadas_(String(fecha),r.datos.tratamiento,r.evento.getTag('profesional'),r.evento.getId());\n}",
+        "despues": "horasBloqueadas_(String(fecha),r.datos.tratamiento,r.evento.getTag('profesional'),r.evento.getId(),contextoValoracion_(r));\n}"
+      },
+      {
+        "antes": "const d=horasBloqueadas_(String(fecha),r.datos.tratamiento,r.evento.getTag('profesional'),r.evento.getId());",
+        "despues": "const d=horasBloqueadas_(String(fecha),r.datos.tratamiento,r.evento.getTag('profesional'),r.evento.getId(),contextoValoracion_(r));"
+      },
+      {
+        "antes": "document.getElementById('horaAdmin').value);}",
+        "despues": "document.getElementById('horaAdmin').value,document.getElementById('comprobacionValoracion').checked);}"
+      },
+      {
+        "antes": "<div id=\"accionesAdmin\">",
+        "despues": "<p><label><input id=\"comprobacionValoracion\" type=\"checkbox\"> He comprobado manualmente la valoración y el antecedente aplicables al tratamiento solicitado.</label></p><div id=\"accionesAdmin\">"
+      },
+      {
+        "antes": "    antecedente: ['nunca','innovae','otra_clinica','no_acreditado'].includes(txt(raw.antecedente)) ? txt(raw.antecedente) : 'no_acreditado',\n",
+        "despues": ""
+      },
+      {
+        "antes": "primeraVisita: ['true', 'sí', 'si', 'on', '1', 'yes'].includes(pv) ? true : ['false','no','0'].includes(pv) ? false : null,",
+        "despues": "primeraVisita: ['true', 'sí', 'si', 'on', '1', 'yes'].indexOf(pv) > -1,"
+      },
+      {
+        "antes": "  const pv = txt(raw[C.primeraVisita]).toLowerCase();\n  return {",
+        "despues": "  const pv = txt(raw[C.primeraVisita]).toLowerCase();\n  const datos = {"
+      },
+      {
+        "antes": "    requestId: /^[A-Za-z0-9_-]{16,80}$/.test(txt(raw.requestId)) ? txt(raw.requestId) : ''\n  };",
+        "despues": "    requestId: /^[A-Za-z0-9_-]{16,80}$/.test(txt(raw.requestId)) ? txt(raw.requestId) : ''\n  };\n  if (aplicaValoracion_(datos)) {\n    datos.antecedente=['nunca','innovae','otra_clinica','no_acreditado'].includes(txt(raw.antecedente))?txt(raw.antecedente):'no_acreditado';\n    datos.primeraVisita=['true','sí','si','on','1','yes'].includes(pv)?true:['false','no','0'].includes(pv)?false:null;\n  }\n  return datos;"
+      },
+      {
+        "antes": "      registro.valoracion = {",
+        "despues": "      if (aplicaValoracion_(d)) registro.valoracion = {"
+      },
+      {
+        "antes": "const texto=JSON.stringify(['nombre','telefono','email','tratamiento','profesional','fecha','hora','primeraVisita','antecedente','comentarios'].map(k=>d[k]));",
+        "despues": "const campos=['nombre','telefono','email','tratamiento','profesional','fecha','hora','primeraVisita','comentarios'];\n  if (aplicaValoracion_(d)) campos.push('antecedente');\n  const texto=JSON.stringify(campos.map(k=>d[k]));"
+      },
+      {
+        "antes": "      if (tratamiento_(d.tratamiento).valoracionPrevia) {",
+        "despues": "      if (aplicaValoracion_(d) && tratamiento_(d.tratamiento).valoracionPrevia) {"
+      },
+      {
+        "antes": "if (r.registro.valoracion) r.registro.valoracion.comprobacion=null;",
+        "despues": "if (aplicaValoracion_(d) && r.registro.valoracion) r.registro.valoracion.comprobacion=null;"
+      },
+      {
+        "antes": "  const t = HtmlService.createTemplate(PAGINA_GESTION);",
+        "despues": "  const t = HtmlService.createTemplate(PAGINA_GESTION);\n  t.requiereComprobacion=!!(r && r.datos && aplicaValoracion_(r.datos) && tratamiento_(r.datos.tratamiento) && tratamiento_(r.datos.tratamiento).valoracionPrevia);"
+      },
+      {
+        "antes": "<p><label><input id=\"comprobacionValoracion\" type=\"checkbox\">",
+        "despues": "<p <?= requiereComprobacion ? '' : 'hidden' ?>><label><input id=\"comprobacionValoracion\" type=\"checkbox\">"
+      }
+    ],
+    "moduloBackend": "// TAREA-006. Candidata local; no acredita aptitud clínica ni integra un CRM.\nfunction aplicaValoracion_(d) {\n  const p=REGLAS.perfilValoracion;\n  return !!(REGLAS.entorno==='LOCAL_FIXTURE' && p && p.id==='MEDICINA_MANUAL_V1' && p.activo===true && Array.isArray(p.servicios) && p.servicios.includes(d.tratamiento));\n}\nfunction orientacionValoracion_(d) {\n  if (!aplicaValoracion_(d)) return {ok:true,profesionales:[],motivo:'perfil_anterior'};\n  const consulta = 'Primera consulta / valoración';\n  const externo = d.antecedente === 'otra_clinica';\n  const interno = d.antecedente === 'innovae' && d.primeraVisita === false;\n  const motivo = externo ? 'revision_medica' : interno ? 'comprobacion_manual' :\n    d.antecedente === 'innovae' ? 'declaracion_contradictoria' : 'valoracion_inicial';\n  const t = tratamiento_(d.tratamiento);\n  const servicio = t && t.valoracionPrevia && interno ? t.nombre : consulta;\n  const profesionales = externo || servicio !== consulta ? ['doctor'] : ['carmen', 'doctor'];\n  const compatible = d.tratamiento === servicio && (!d.profesional || d.profesional === 'cualquiera' || profesionales.includes(d.profesional));\n  return {ok:compatible, motivo:motivo, servicio:servicio, profesionales:profesionales,\n    texto: externo ? 'Solicite revisión médica con Javier antes del tratamiento.' :\n      servicio === consulta ? 'Solicite una primera consulta con Carmen o Javier.' :\n      'Solicitud pendiente: la clínica debe comprobar la valoración y el antecedente antes de confirmar.'};\n}\nfunction errorValoracion_(d) {\n  const o = orientacionValoracion_(d);\n  return o.ok ? null : {ok:false, motivo:'requiere_valoracion', error:o.texto,\n    orientacion:{servicio:o.servicio, profesionales:o.profesionales, motivo:o.motivo}};\n}\nfunction contextoValoracion_(r) {\n  if (!r.datos || !aplicaValoracion_(r.datos)) return {};\n  const v = r.registro.valoracion || {};\n  return {antecedente:v.declaracion || 'no_acreditado', primeraVisita:v.primeraVisita !== false};\n}\nfunction validarValoracionGuardada_(r) {\n  if (!r.datos) return 'Solicitud no disponible.';\n  const d = Object.assign({}, r.datos, contextoValoracion_(r), {profesional:r.evento.getTag('profesional')});\n  const error = errorValoracion_(d);\n  return error ? error.error : '';\n}\n"
+  },
+  "preparadorBackend": "const fs=require('node:fs'),path=require('node:path');\nconst root=__dirname,v=JSON.parse(fs.readFileSync(path.join(root,'revision-v2.json'),'utf8'));\nlet src=fs.readFileSync(path.join(root,'../.local-google-008/verificacion-remota/Código.js'),'utf8').replace(/\\r\\n/g,'\\n');\nconst cambios=[];function sub(a,b){if(src.split(a).length!==2)throw Error('Ancla no única: '+a.slice(0,100));src=src.replace(a,b);cambios.push({antes:a,despues:b});}\n// V2 exige wrappers de staging. No se aplica por aproximación a Code.gs sin ellos.\nfor(const r of v.reemplazosBackend)sub(r.antes,r.despues);\nlet moduleCode=v.moduloBackend.replace('function orientacionValoracion_(d) {',\"function aplicaValoracion_(d) {\\n  const p=REGLAS.perfilValoracion;\\n  return !!(REGLAS.entorno==='LOCAL_FIXTURE' && p && p.id==='MEDICINA_MANUAL_V1' && p.activo===true && Array.isArray(p.servicios) && p.servicios.includes(d.tratamiento));\\n}\\nfunction orientacionValoracion_(d) {\\n  if (!aplicaValoracion_(d)) return {ok:true,profesionales:[],motivo:'perfil_anterior'};\");\nmoduleCode=moduleCode.replace(\"  const v = r.registro.valoracion || {};\",\"  if (!r.datos || !aplicaValoracion_(r.datos)) return {};\\n  const v = r.registro.valoracion || {};\");\nsub(\"    antecedente: ['nunca','innovae','otra_clinica','no_acreditado'].includes(txt(raw.antecedente)) ? txt(raw.antecedente) : 'no_acreditado',\\n\",'');\nsub(\"primeraVisita: ['true', 'sí', 'si', 'on', '1', 'yes'].includes(pv) ? true : ['false','no','0'].includes(pv) ? false : null,\",\"primeraVisita: ['true', 'sí', 'si', 'on', '1', 'yes'].indexOf(pv) > -1,\");\nsub(\"  const pv = txt(raw[C.primeraVisita]).toLowerCase();\\n  return {\",\"  const pv = txt(raw[C.primeraVisita]).toLowerCase();\\n  const datos = {\");\nsub(\"    requestId: /^[A-Za-z0-9_-]{16,80}$/.test(txt(raw.requestId)) ? txt(raw.requestId) : ''\\n  };\",\"    requestId: /^[A-Za-z0-9_-]{16,80}$/.test(txt(raw.requestId)) ? txt(raw.requestId) : ''\\n  };\\n  if (aplicaValoracion_(datos)) {\\n    datos.antecedente=['nunca','innovae','otra_clinica','no_acreditado'].includes(txt(raw.antecedente))?txt(raw.antecedente):'no_acreditado';\\n    datos.primeraVisita=['true','sí','si','on','1','yes'].includes(pv)?true:['false','no','0'].includes(pv)?false:null;\\n  }\\n  return datos;\");\nsub(\"      registro.valoracion = {\", \"      if (aplicaValoracion_(d)) registro.valoracion = {\");\nsub(\"const texto=JSON.stringify(['nombre','telefono','email','tratamiento','profesional','fecha','hora','primeraVisita','antecedente','comentarios'].map(k=>d[k]));\",\"const campos=['nombre','telefono','email','tratamiento','profesional','fecha','hora','primeraVisita','comentarios'];\\n  if (aplicaValoracion_(d)) campos.push('antecedente');\\n  const texto=JSON.stringify(campos.map(k=>d[k]));\");\nsub(\"      if (tratamiento_(d.tratamiento).valoracionPrevia) {\",\"      if (aplicaValoracion_(d) && tratamiento_(d.tratamiento).valoracionPrevia) {\");\nsub(\"if (r.registro.valoracion) r.registro.valoracion.comprobacion=null;\",\"if (aplicaValoracion_(d) && r.registro.valoracion) r.registro.valoracion.comprobacion=null;\");\nsub(\"  const t = HtmlService.createTemplate(PAGINA_GESTION);\",\"  const t = HtmlService.createTemplate(PAGINA_GESTION);\\n  t.requiereComprobacion=!!(r && r.datos && aplicaValoracion_(r.datos) && tratamiento_(r.datos.tratamiento) && tratamiento_(r.datos.tratamiento).valoracionPrevia);\");\nsub('<p><label><input id=\"comprobacionValoracion\" type=\"checkbox\">','<p <?= requiereComprobacion ? \\'\\' : \\'hidden\\' ?>><label><input id=\"comprobacionValoracion\" type=\"checkbox\">');\nfs.mkdirSync(path.join(root,'candidata'),{recursive:true});fs.writeFileSync(path.join(root,'candidata/Codigo.js'),src+'\\n'+moduleCode);\nfs.writeFileSync(path.join(root,'cambios-integracion.json'),JSON.stringify({reemplazos:cambios,moduloBackend:moduleCode},null,2));\n// Copias separadas: el adaptador y tests anteriores nunca se editan.\nlet harness=fs.readFileSync(path.join(root,'../.local-tarea-006/motor-simulado.cjs'),'utf8');\nharness=harness.replace(\"const fixture=require('./fixture.cjs');\",\"const fixture=JSON.parse(JSON.stringify(require('./fixture.cjs')));\\n if (modo==='activo') fixture.perfilValoracion={id:'MEDICINA_MANUAL_V1',activo:true,servicios:fixture.tratamientos.map(t=>t.nombre)};\\n else if(modo==='externo'){fixture.perfilValoracion={id:'MEDICINA_MANUAL_V1',activo:true,servicios:['Otro servicio']};}\");\nharness=harness.replace('function montar(){',\"function montar(modo='activo'){\");\nharness=harness.replace(' source=source.replace(/const REGLAS',\" if(modo==='staging')fixture.tratamientos=fixture.tratamientos.slice(0,4).map((t,i)=>({...t,nombre:'PRUEBA STAGING '+String.fromCharCode(65+i),valoracionPrevia:false}));\\n source=source.replace(/const REGLAS\");\nfs.writeFileSync(path.join(root,'motor-simulado.cjs'),harness);\nfs.writeFileSync(path.join(root,'motor-original.cjs'),harness.replace(\"path.join(__dirname,'candidata/Codigo.js')\",\"path.join(__dirname,'../.local-google-008/verificacion-remota/Código.js')\").replace(\"const originalGuard=ctx.exigirStaging_;\",\"const originalGuard=ctx.exigirStaging_;\"));\nfs.copyFileSync(path.join(root,'../.local-tarea-006/fixture.cjs'),path.join(root,'fixture.cjs'));\nfs.copyFileSync(path.join(root,'../.local-tarea-006/valoracion.test.cjs'),path.join(root,'valoracion.test.cjs'));\nfs.writeFileSync(path.join(root,'web-base.js'),v.webBaseCloud);fs.writeFileSync(path.join(root,'web-v2.js'),v.webCandidataCloud);\nconsole.log('Integración backend reconstruida con anclas únicas; perfil del servidor; web V2 separada pendiente de integración.');\n",
+  "preparadorWeb": "const fs=require('node:fs'),path=require('node:path');const root=__dirname,v=JSON.parse(fs.readFileSync(path.join(root,'revision-v2.json'),'utf8'));\n// La base web Cloud V2 mantiene antelación exacta, paso configurable y contrato v3.\nlet web=v.webCandidataCloud;\nfunction sub(a,b){if(web.split(a).length!==2)throw Error('Ancla web no única: '+a.slice(0,80));web=web.replace(a,b);}\nsub(\"  function ruta(){\", \"  function aplicaUI(){return perfil.servicios.includes(interes.value);}\\n  function ruta(){\\n    if(!aplicaUI())return {servicio:interes.value,medico:false};\");\nsub(\"    var r=ruta();tratamiento.value=r.servicio;\",\"    var r=ruta();tratamiento.value=r.servicio;\\n    antecedente.closest('.form-group').hidden=!aplicaUI();\\n    antecedente.disabled=!aplicaUI();\");\nsub(\"!interes.value || !antecedente.value ||\", \"!interes.value || (aplicaUI() && !antecedente.value) ||\");\nsub(\"error(antecedente,!antecedente.value)\",\"error(antecedente,aplicaUI() && !antecedente.value)\");\nsub(\"    if(equipoActivo)datos.profesional=profesional.value;\",\"    if(!aplicaUI())delete datos.antecedente;\\n    if(equipoActivo)datos.profesional=profesional.value;\");\n// El catálogo determina el perfil; no se lee configuración pública para activarlo.\nconst bootstrap=`(function(){'use strict';var form=document.getElementById('bookingForm');if(!form)return;var ajustes=window.INNOVAE_RESERVAS_CONFIG||{};var endpoint=ajustes.endpoint||'';var cb='innovaeAvailability_perfil_'+Date.now();var script=document.createElement('script');var timer;\nfunction fallback(){delete window[cb];clearTimeout(timer);script.remove();anterior();}\nfunction anterior(){${v.webBaseCloud}}\nwindow[cb]=function(r){delete window[cb];clearTimeout(timer);script.remove();var perfil=r&&r.reglas&&r.reglas.perfilValoracion;var compatible=r&&r.ok===true&&r.version===3&&r.reglas.entorno==='LOCAL_FIXTURE'&&perfil&&perfil.id==='MEDICINA_MANUAL_V1'&&perfil.activo===true&&Array.isArray(perfil.servicios)&&perfil.servicios.includes('Primera consulta / valoración');if(!compatible){anterior();return;}var selector=document.getElementById('r-tratamiento');selector.closest('.form-group').insertAdjacentHTML('beforebegin',${JSON.stringify(v.camposFormulario)});selector.closest('.form-group').hidden=true;${web}};\nif(!(new RegExp('^https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec$')).test(endpoint)){anterior();return;}var u=new URL(endpoint);u.searchParams.set('catalogo','profesionales');u.searchParams.set('callback',cb);script.src=u.href;script.onerror=fallback;timer=setTimeout(fallback,20000);document.head.appendChild(script);\n})();`;\nfs.writeFileSync(path.join(root,'candidata/reservas.js'),bootstrap);\nconst cambiosChatbot=[\n{antes:'class ErrorReservas(Exception):\\n    pass',despues:'class ErrorReservas(Exception):\\n    def __init__(self, mensaje, orientacion=None):\\n        super().__init__(mensaje)\\n        self.orientacion = orientacion'},\n{antes:'raise ErrorReservas(datos.get(\"error\") or \"Error consultando disponibilidad\")',despues:'raise ErrorReservas(datos.get(\"error\") or \"Error consultando disponibilidad\", datos.get(\"orientacion\"))'},\n{antes:'return {\"ok\": False, \"error\": str(e), \"alternativa\": CONTACTO}',despues:'return {\"ok\": False, \"error\": str(e), \"orientacion\": e.orientacion, \"alternativa\": CONTACTO}'},\n{antes:'\"motivo\": res.get(\"motivo\")}',despues:'\"motivo\": res.get(\"motivo\"), \"orientacion\": res.get(\"orientacion\")}'},\n];\nfs.writeFileSync(path.join(root,'cambios-chatbot.json'),JSON.stringify(cambiosChatbot,null,2));\nconsole.log('Web compuesta desde V2 y parche de orientación chatbot preparados; pendientes tests de UI.');\n",
+  "reemplazosChatbot": [
+    {
+      "antes": "class ErrorReservas(Exception):\n    pass",
+      "despues": "class ErrorReservas(Exception):\n    def __init__(self, mensaje, orientacion=None):\n        super().__init__(mensaje)\n        self.orientacion = orientacion"
+    },
+    {
+      "antes": "raise ErrorReservas(datos.get(\"error\") or \"Error consultando disponibilidad\")",
+      "despues": "raise ErrorReservas(datos.get(\"error\") or \"Error consultando disponibilidad\", datos.get(\"orientacion\"))"
+    },
+    {
+      "antes": "return {\"ok\": False, \"error\": str(e), \"alternativa\": CONTACTO}",
+      "despues": "return {\"ok\": False, \"error\": str(e), \"orientacion\": e.orientacion, \"alternativa\": CONTACTO}"
+    },
+    {
+      "antes": "\"motivo\": res.get(\"motivo\")}",
+      "despues": "\"motivo\": res.get(\"motivo\"), \"orientacion\": res.get(\"orientacion\")}"
+    }
+  ],
+  "regresionesBackend": "const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');\nconst {montar}=require('./motor-simulado.cjs'),{montar:original}=require('./motor-original.cjs');\nconst datos=(extra={})=>({nombre:'PRUEBA Local',telefono:'600000000',email:'paciente@example.test',tratamiento:'Endolifting con Fibra Óptica',profesional:'doctor',fecha:'2026-12-28',hora:'10:00',requestId:'r_12345678901234567890',...extra});\nconst post=(s,d)=>JSON.parse(s.ctx.doPostInterno_({parameter:d}).getContent());\nfor(const modo of ['inactivo','externo']){\n for(const primeraVisita of [undefined,'','false','true','inventado'])test(modo+': parseo y huella históricos '+primeraVisita,()=>{const s=montar(modo),b=original(modo),raw=datos({primeraVisita,antecedente:'innovae',perfilValoracion:{activo:true}});const a=s.ctx.leerDatos_({parameter:raw}),o=b.ctx.leerDatos_({parameter:raw});assert.equal(JSON.stringify(a),JSON.stringify(o));assert.equal(s.ctx.huella_(a),b.ctx.huella_(o));assert.equal(Object.hasOwn(a,'antecedente'),false);});\n test(modo+': crear/reintentar conserva registro antiguo sin añadir metadatos',()=>{const s=montar(modo),b=original(modo),d=datos();const a=post(s,d),o=post(b,d);assert.equal(a.ok,true);assert.equal(o.ok,true);assert.equal(s.props['RESERVA_'+a.id],b.props['RESERVA_'+o.id]);assert.equal(post(s,{...d,antecedente:'otra_clinica'}).id,a.id);assert.equal(s.eventos.length,1);assert.equal(s.mails.length,2);});\n test(modo+': confirmación anterior y modificación conservan metadatos existentes',()=>{const s=montar(modo),a=post(s,datos()),r=s.ctx.buscarReserva_(a.id).registro;r.valoracion={legado:'conservar',comprobacion:{anterior:true}};s.ctx.guardarIndice_(r);assert.equal(s.ctx.procesarAccionInterno_(a.id,r.token,'confirmar').ok,true);assert.equal(s.ctx.procesarAccionInterno_(a.id,r.token,'modificar','','2026-12-29','10:00').ok,true);assert.equal(JSON.stringify(s.ctx.buscarReserva_(a.id).registro.valoracion),JSON.stringify(r.valoracion));});\n test(modo+': bloqueos, consulta paciente y rechazo',()=>{const s=montar(modo),a=post(s,datos()),r=s.ctx.buscarReserva_(a.id).registro;const libres=s.ctx.horasBloqueadas_('2026-12-28',datos().tratamiento,'doctor');assert.equal(libres.libres.includes('10:00'),false);assert.equal(s.ctx.consultarAlternativasPacienteInterno_(a.id,r.pacienteToken,'2026-12-29').ok,true);assert.equal(s.ctx.procesarPacienteInterno_(a.id,r.pacienteToken,'confirmar').ok,true);assert.equal(s.ctx.procesarAccionInterno_(a.id,r.token,'rechazar').ok,true);assert.equal(s.eventos[0].deleted,true);});\n}\ntest('perfil no se puede activar ni desactivar por POST',()=>{const off=montar('inactivo');assert.equal(post(off,datos({perfilValoracion:{activo:true},antecedente:'otra_clinica'})).ok,true);const on=montar();assert.equal(post(on,datos({perfilValoracion:{activo:false},antecedente:'otra_clinica'})).ok,false);});\ntest('consulta inicial oculta checkbox y tratamiento lo muestra',()=>{for(const t of ['Primera consulta / valoración','Endolifting con Fibra Óptica']){const s=montar(),a=post(s,datos({tratamiento:t,primeraVisita:'false',antecedente:'innovae'})),r=s.ctx.buscarReserva_(a.id).registro;const html=s.ctx.doGetInterno_({parameter:{id:a.id,t:r.token}}).getContent();assert.equal(html.includes('<p hidden><label><input id=\"comprobacionValoracion\"'),t==='Primera consulta / valoración');}});\ntest('PRUEBA STAGING A–D no se derivan a medicina; gestión y reintento anteriores',()=>{for(const t of ['A','B','C','D']){const s=montar('staging'),b=original('staging'),d=datos({tratamiento:'PRUEBA STAGING '+t,antecedente:'otra_clinica'});const r=post(s,d),o=post(b,d);assert.equal(r.ok,true);assert.equal(JSON.stringify(r),JSON.stringify(o));assert.equal(s.props['RESERVA_'+r.id],b.props['RESERVA_'+o.id]);assert.equal(post(s,d).id,r.id);const reg=s.ctx.buscarReserva_(r.id).registro;assert.equal(s.ctx.procesarAccionInterno_(r.id,reg.token,'confirmar').ok,true);assert.equal(s.ctx.procesarPacienteInterno_(r.id,reg.pacienteToken,'reprogramar','2026-12-29','10:00').ok,true);assert.equal(Object.hasOwn(s.ctx.buscarReserva_(r.id).registro,'valoracion'),false);}});\n",
+  "testsChatbot": "import importlib.util,sys,types,unittest,datetime\nfrom pathlib import Path\npkg=types.ModuleType('fixture_chat');pkg.__path__=[];sys.modules['fixture_chat']=pkg\nh=types.ModuleType('fixture_chat.horario');h.parsear_fecha=lambda _:datetime.date(2026,12,28);h.motivo_fecha_no_valida=lambda _:None;h.horas_posibles=lambda _:['10:00'];h.fecha_legible=lambda _:'lunes ficticio';sys.modules[h.__name__]=h\nc=types.ModuleType('fixture_chat.conocimiento');c.tratamiento_oficial=lambda t:t;c.tratamientos=lambda:['Tratamiento ficticio'];sys.modules[c.__name__]=c\nspec=importlib.util.spec_from_file_location('fixture_chat.herramientas',Path(__file__).parent/'candidata/herramientas.py');m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)\nclass Cliente:\n configurado=True\n def __init__(self):self.campos=None;self.error_disponibilidad=False\n def horas_bloqueadas(self,*args):\n  if self.error_disponibilidad:raise m.ErrorReservas('Solicite valoración',{'servicio':'Consulta','profesionales':['doctor']})\n  return []\n def crear_reserva(self,campos):self.campos=campos;return {'ok':False,'error':'Solicite valoración','motivo':'requiere_valoracion','orientacion':{'servicio':'Consulta','profesionales':['doctor']}}\nclass Pruebas(unittest.TestCase):\n def test_disponibilidad_conserva_orientacion(self):\n  c=Cliente();c.error_disponibilidad=True;r=m.Herramientas(c).ejecutar('consultar_disponibilidad',{'fecha':'2026-12-28','tratamiento':'Tratamiento ficticio'},m.Contexto());self.assertFalse(r['ok']);self.assertEqual(r['orientacion']['profesionales'],['doctor']);self.assertIsNone(c.campos)\n def test_post_no_acredita_por_ausencia_y_conserva_derivacion(self):\n  c=Cliente();r=m.Herramientas(c).ejecutar('crear_solicitud_reserva',{'cliente_ha_confirmado':True,'nombre':'PRUEBA Local','telefono':'600000000','tratamiento':'Tratamiento ficticio','fecha':'2026-12-28','hora':'10:00','comprobacion':True},m.Contexto());self.assertFalse(r['ok']);self.assertEqual(r['orientacion']['servicio'],'Consulta');self.assertNotIn('antecedente',c.campos);self.assertNotIn('comprobacion',c.campos)\n def test_confirmacion_usuario_sigue_obligatoria(self):\n  c=Cliente();r=m.Herramientas(c).ejecutar('crear_solicitud_reserva',{},m.Contexto());self.assertFalse(r['ok']);self.assertIsNone(c.campos)\nif __name__=='__main__':unittest.main()\n",
+  "pendientes": [
+    "Code.gs público: ancla 7 de V2 ausente, detener portado",
+    "UI integrada 390/1440 no ejecutada: npm registry EACCES",
+    "Revisar bootstrap de perfil web, respuestas tardías de contrato y servicios fuera de alcance",
+    "No valida checkout Cloud completo ni transporte Google real"
+  ]
+}
