@@ -2,14 +2,5 @@
   "version": 1,
   "repositorio": "NewDevelop20/Clinica-Innovae",
   "rama": "coord/innovae-staging",
-  "trabajos": [
-    {
-      "id": "coord-inocua-001",
-      "tarea": "coordinacion/staging/TAREA-013.md",
-      "sha256": "a8cb6bcc4c9a81c3af4fdfe87e6f3524768eb5dbcc4979f6a64f87ac56a71886",
-      "estado": "PENDIENTE",
-      "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-017.md"
-    }
-  ]
+  "trabajos": []
 }
