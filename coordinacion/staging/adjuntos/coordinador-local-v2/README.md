@@ -103,3 +103,36 @@ el caso Windows; no acreditan terminación real ni sesión utilizable en ese equ
 El cambio no resuelve el error de home y no altera entorno, credenciales o políticas.
 La V2 no está instalada ni activa en Windows. Requiere revisión y comprobación real
 antes de arrancar; no cambiar controlesVerificados a true por estas pruebas.
+
+## Arranque desde PowerShell normal
+
+El usuario confirmó una respuesta ok:true de Codex ejecutado DIRECTAMENTE desde su
+consola, Node v24.14.0 y lectura Git de la rama. El mismo preflight dentro de las
+herramientas del agente fallaba con home no disponible. No se modifican variables
+ni se copian sesiones: arrancar-terminal.cjs hereda el entorno normal de esa consola.
+
+La nueva entrada lee la configuración privada existente, toma su lock y solo acepta
+un estado anterior sin trabajos. Conserva la configuración y evidencias originales.
+Reclama un marcador de arranque antes de efectos; un segundo intento requiere revisión,
+no borra ese marcador ni reinicia presupuestos. Usa una sesión privada nueva para el
+primer arranque real (ocho horas/seis trabajos), con su propio lock, manteniendo el
+lock original durante su vida. Nunca retira un lock anterior para forzar inicio.
+
+Verifica la respuesta del CLI y su cabecera REAL: sandbox workspace-write y política
+de aprobación reconocida. No configura otra política. Si hereda never, se conserva
+como denegación de escalaciones; no se pasa una opción que permita aprobar acciones
+sin revisión ni acceso irrestricto. Si la cabecera no puede interpretarse, se detiene.
+
+Después comprueba la cola vacía y publica/lee el informe nativo INFORME-018.md con
+booleans y controles públicos, sin rutas ni configuración privada. Esa escritura
+prueba el transporte Git existente; si falla, no continúa ni repite la publicación.
+Solo entonces guarda una configuración de sesión verificada, sin modificar la
+original, y llama al arrancador que repite el preflight y conserva sus guardas.
+
+El acuse ESCUCHANDO lo publica únicamente el coordinador que ha empezado a ejecutar
+su bucle. La consola escribe COORDINADOR_ESCUCHANDO tras verificar ese acuse remoto.
+No se encola nada desde el arrancador. El usuario debe dejar esa consola abierta.
+El marcador/informe previenen repetir este arranque si su resultado es incierto.
+
+Validación Cloud de esta ampliación: 37/37 pruebas simuladas y comprobación sintáctica.
+No se ejecutó el nuevo arrancador en Windows ni se acredita aún supervivencia real.
