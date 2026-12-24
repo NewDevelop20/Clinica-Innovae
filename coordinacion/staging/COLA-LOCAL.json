@@ -2,14 +2,5 @@
   "version": 1,
   "repositorio": "NewDevelop20/Clinica-Innovae",
   "rama": "coord/innovae-staging",
-  "trabajos": [
-    {
-      "id": "diagnostico-sanitizado-001",
-      "tarea": "coordinacion/staging/TAREA-014.md",
-      "sha256": "fc19dc9fc9ab555ee1b12b74f3af540266c259647db0b050426e8b18a080a71b",
-      "estado": "PENDIENTE",
-      "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-019.md"
-    }
-  ]
+  "trabajos": []
 }

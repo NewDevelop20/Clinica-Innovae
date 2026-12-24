@@ -1,0 +1,5 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');const {publicar,INFORME}=require('./publicar-diagnostico-logs.cjs');
+test('publica un único resumen en el informe fijo y exige lectura exacta',async()=>{let body,n=0;const repo={async publish(file,text){assert.equal(file,INFORME);n++;body=text;},async readActual(file){assert.equal(file,INFORME);return body;}};assert.equal(await publicar(repo,{version:1,registros:[],sinRed:true,sinEscrituras:true}),'DIAGNOSTICO_PUBLICADO');assert.equal(n,1);const r=JSON.parse(body);assert.equal(r.operacionesGoogle,0);assert.equal(r.pushesAppsScript,0);});
+test('fallo de publicación no se reintenta',async()=>{let n=0;const repo={async publish(){n++;throw Error('fallo ficticio');},async readActual(){throw Error('No procede');}};await assert.rejects(publicar(repo,{registros:[]}));assert.equal(n,1);});
+test('lectura distinta no se convierte en éxito ni provoca otra escritura',async()=>{let n=0;const repo={async publish(){n++;},async readActual(){return '{}';}};await assert.rejects(publicar(repo,{registros:[]}),/PUBLICACION_NO_VERIFICADA/);assert.equal(n,1);});
