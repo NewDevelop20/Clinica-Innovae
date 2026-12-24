@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "estado": "ESCUCHANDO",
+  "inicio": "2026-12-24T12:31:10.740Z",
+  "vence": "2026-12-24T20:31:10.740Z",
+  "maxTrabajos": 6,
+  "alcance": "PREPARACION_LOCAL",
+  "sesion": "8fab988b-8906-4c64-9e1b-a0056259d26f",
+  "latidoUTC": "2026-12-24T12:31:17.512Z"
+}
