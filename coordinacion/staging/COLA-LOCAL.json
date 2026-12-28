@@ -2,14 +2,5 @@
   "version": 1,
   "repositorio": "NewDevelop20/Clinica-Innovae",
   "rama": "coord/innovae-staging",
-  "trabajos": [
-    {
-      "id": "cierre-evidencias-001",
-      "tarea": "coordinacion/staging/TAREA-020.md",
-      "sha256": "4111f437d569ea83aff0d516b1f46c0e1e01941a5cb5d7a4a49e8b9f3602c03c",
-      "estado": "PENDIENTE",
-      "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-029.md"
-    }
-  ]
+  "trabajos": []
 }
