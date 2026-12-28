@@ -4,12 +4,12 @@
   "rama": "coord/innovae-staging",
   "trabajos": [
     {
-      "id": "contrato-valoracion-manual-001",
-      "tarea": "coordinacion/staging/TAREA-019.md",
-      "sha256": "78e81b44325c06bce7f591ff566fbda98e13b62ecd4426bc32fef3f26d8cccae",
+      "id": "cierre-evidencias-001",
+      "tarea": "coordinacion/staging/TAREA-020.md",
+      "sha256": "4111f437d569ea83aff0d516b1f46c0e1e01941a5cb5d7a4a49e8b9f3602c03c",
       "estado": "PENDIENTE",
       "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-028.md"
+      "informe": "coordinacion/staging/INFORME-029.md"
     }
   ]
 }

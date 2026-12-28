@@ -1,0 +1,26 @@
+# Tarea 020 — Contraste final de evidencias y pendientes
+
+ID: cierre-evidencias-001. Alcance PREPARACION_LOCAL.
+Informe asignado: INFORME-029.md. Sexta y última entrada prevista de la sesión.
+
+Solo análisis de los datos de este texto. No uses herramientas, archivos, red, Google, configuraciones, carpetas de otros trabajos ni procesos. No cambies controles ni habilites subagentes. No publiques directamente. No intentes detener el coordinador: él aplica su límite. El informe y el acuse final aún deben verificarse después por Cloud.
+
+## Datos verificados aportados por Cloud
+
+1. La sesión V2 del 24 de diciembre estaba vencida. El arranque nativo V3 del 28 de diciembre publicó preflight válido y ESCUCHANDO con la misma sesión, límites ocho horas/seis entradas y controles workspace-write/on-request. Cloud leyó y contrastó los acuses. No es acceso interactivo a PowerShell, servicio permanente ni disponibilidad tras apagado.
+2. En esta sesión cinco entradas han terminado y sus informes fueron leídos y contrastados por ID/hash/alcance: cuatro COMPLETADO y una BLOQUEADO. Un modelo simulado ejecutó diez casos con Node en Windows, todos correctos. Las otras tres completadas fueron revisiones textuales. La tarea de batería portable de implementación no creó su carpeta por EPERM: cero pruebas de esa batería se ejecutaron en Windows. No se reintentó ni se cambiaron permisos. El coordinador continúa disponible para esta sexta tarea textual. Cinco resultados previos no incluyen el resultado todavía no producido de esta tarea.
+3. Cloud ejecutó 44 pruebas del coordinador con repositorios/procesos simulados. Eso no es la batería Windows. Cloud ejecutó también 191 pruebas Node completas de reservas; las 19 del ejecutor acotado son un subconjunto, y se repitieron sobre el archivo generado exacto. No sumar 191+19 como si fueran casos diferentes. Son mocks de servicios Google.
+4. La revisión textual detectó una guarda de creación que no bloqueaba ante un error de lectura de agenda. Cloud reprodujo el contraejemplo y la regresión falló antes de corregir. La nueva candidata V3 bloquea errores de las guardas previas de ambos wrappers. Pasan las regresiones de agenda, identidad que se recupera, creación/envío ocurridos antes de excepción y pérdida del checkpoint final. El comportamiento integral aún tiene los límites de Calendar/Properties y otros escritores; no hay atomicidad distribuida.
+5. V3 conserva presupuesto tres intentos de creación, un evento propio activo a la vez y once intentos de correo a un único destinatario. Es fuente nueva preparada en Cloud, conservada por separado de V1/V2. La última lectura Google real anterior, INFORME-021, encontró fuente previa y manifiesto intacto, V2 sin instalar. Esta preparación no hizo ninguna operación Google, envío real, cambio de calendario, subida Apps Script ni despliegue. No hay evidencia de V3 instalada.
+6. Históricamente el usuario aportó y confirmó pruebas reales del flujo anterior: capacidad (tres aceptadas y cuarta rechazada), idempotencia (un evento/dos correos), concurrencia (cuatro eventos/ocho correos), duración sesenta y margen diez minutos, y cinco restricciones backend. La continuación histórica consta completada en INFORME-008. No se reejecutaron aquí ni validan automáticamente el flujo médico nuevo.
+7. Solo Carmen y Javier para consulta; siete tratamientos médicos de Javier. Los tratamientos requieren valoración; consulta inicial no. Antecedente externo obliga revisión médica. El tratamiento previo interno se comprueba manualmente por clínica; no hay CRM integrado y conocer el contacto no lo acredita. El paciente no aprueba administrativamente, y modificar invalida la comprobación previa. Duraciones de agenda y otras filas pendientes, catálogo clínico sin activar. Se corrigieron documentos obsoletos que contradecían estos avances.
+8. La renovación siguiente no puede borrar locks, cambiar un resultado BLOQUEADO a COMPLETADO, repetir un ID o inventar un presupuesto. El máximo de seis incluye esta entrada y la bloqueada. Cuando esta termine, Cloud debe verificar el informe y la detención por límite antes de afirmar que terminó la sesión. La denegación de escritura y la fase Google quedan pendientes; no se intentan resolver relajando controles.
+
+## Revisión
+
+- Contrastar qué afirmaciones están soportadas por estos datos y rechazar la frase «todo está terminado y listo para producción».
+- Dar un balance de coordinación automática sin confundir conexión Git, ejecución de modelos, revisión textual, simulación de implementación y Google real.
+- Señalar los pendientes concretos que debe leer el usuario al volver, sin pedir que copie informes ni proponer reintentos de operaciones inciertas.
+- No afirmar que esta tarea o el cierre ya están verificados por Cloud: ese paso sucede después de tu respuesta.
+
+Devuelve solo JSON del protocolo con id, estado COMPLETADO o BLOQUEADO, resumen y resultados CANAL, PRUEBAS, CORRECCION, GOOGLE, CLINICA, CIERRE y ALCANCE. Detalles máximo 600 caracteres, sin datos privados, rutas personales, enlaces, IDs, tokens, logs ni código. SUPERADA describe contraste textual terminado; GOOGLE y ALCANCE deben dejar claro que no se ejecutaron servicios ni pruebas propias. Seis entradas es un límite, no una obligación de declarar seis éxitos.
