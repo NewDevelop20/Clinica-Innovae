@@ -1,14 +1,15 @@
 {
   "version": 1,
-  "estado": "ESCUCHANDO",
+  "estado": "TRABAJANDO",
   "inicio": "2026-12-28T08:48:34.777Z",
   "vence": "2026-12-28T16:48:34.777Z",
   "maxTrabajos": 6,
   "alcance": "PREPARACION_LOCAL",
-  "trabajos": 5,
-  "ultimoTrabajo": "contrato-valoracion-manual-001",
-  "resultadoUltimo": "COMPLETADO",
+  "trabajos": 6,
+  "trabajo": "cierre-evidencias-001",
+  "inicioTrabajo": "2026-12-28T09:03:16.986Z",
+  "timeoutMin": 30,
   "sesion": "e9c66b9f-0bf3-4798-acb9-c3f6a9af2cf2",
   "informeArranque": "coordinacion/staging/INFORME-900.md",
-  "latidoUTC": "2026-12-28T09:00:05.979Z"
+  "latidoUTC": "2026-12-28T09:03:16.989Z"
 }
