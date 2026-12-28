@@ -4,12 +4,12 @@
   "rama": "coord/innovae-staging",
   "trabajos": [
     {
-      "id": "revision-guardas-corregidas-001",
-      "tarea": "coordinacion/staging/TAREA-018.md",
-      "sha256": "dd8476250a00544c0f378687bf5540819acb62eadce0be3afec0bdb4433529ec",
+      "id": "contrato-valoracion-manual-001",
+      "tarea": "coordinacion/staging/TAREA-019.md",
+      "sha256": "78e81b44325c06bce7f591ff566fbda98e13b62ecd4426bc32fef3f26d8cccae",
       "estado": "PENDIENTE",
       "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-027.md"
+      "informe": "coordinacion/staging/INFORME-028.md"
     }
   ]
 }
