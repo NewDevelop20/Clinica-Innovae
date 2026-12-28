@@ -2,5 +2,14 @@
   "version": 1,
   "repositorio": "NewDevelop20/Clinica-Innovae",
   "rama": "coord/innovae-staging",
-  "trabajos": []
+  "trabajos": [
+    {
+      "id": "protocolo-renovacion-001",
+      "tarea": "coordinacion/staging/TAREA-015.md",
+      "sha256": "dbf82cc6af3cebf45147b46911616ae4f4b35ecd9f14e088007ab0294d6b9dd3",
+      "estado": "PENDIENTE",
+      "alcance": "PREPARACION_LOCAL",
+      "informe": "coordinacion/staging/INFORME-024.md"
+    }
+  ]
 }
