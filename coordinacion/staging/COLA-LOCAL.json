@@ -4,12 +4,12 @@
   "rama": "coord/innovae-staging",
   "trabajos": [
     {
-      "id": "revision-runtime-ambiguo-001",
-      "tarea": "coordinacion/staging/TAREA-016.md",
-      "sha256": "cd6cf6774dbafb55a5bd5325ada73c29b61a6f77d3f46a7ceb4dce6d57a8c731",
+      "id": "regresion-nodo-local-001",
+      "tarea": "coordinacion/staging/TAREA-017.md",
+      "sha256": "cdafac42fcc91bed182a01b64b48c25b3c1bb206f0f6ec667518b1920b6b1dec",
       "estado": "PENDIENTE",
       "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-025.md"
+      "informe": "coordinacion/staging/INFORME-026.md"
     }
   ]
 }
