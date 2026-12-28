@@ -1,11 +1,11 @@
 {
   "version": 1,
   "estado": "ESCUCHANDO",
-  "inicio": "2026-12-24T12:31:10.740Z",
-  "vence": "2026-12-24T20:31:10.740Z",
+  "inicio": "2026-12-28T08:48:34.777Z",
+  "vence": "2026-12-28T16:48:34.777Z",
   "maxTrabajos": 6,
   "alcance": "PREPARACION_LOCAL",
-  "trabajos": 2,
-  "sesion": "8fab988b-8906-4c64-9e1b-a0056259d26f",
-  "latidoUTC": "2026-12-24T17:33:51.429Z"
+  "sesion": "e9c66b9f-0bf3-4798-acb9-c3f6a9af2cf2",
+  "informeArranque": "coordinacion/staging/INFORME-900.md",
+  "latidoUTC": "2026-12-28T08:48:45.684Z"
 }
