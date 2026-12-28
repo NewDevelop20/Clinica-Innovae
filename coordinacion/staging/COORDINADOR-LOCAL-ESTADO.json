@@ -1,15 +1,14 @@
 {
   "version": 1,
-  "estado": "TRABAJANDO",
+  "estado": "ESCUCHANDO",
   "inicio": "2026-12-28T08:48:34.777Z",
   "vence": "2026-12-28T16:48:34.777Z",
   "maxTrabajos": 6,
   "alcance": "PREPARACION_LOCAL",
   "trabajos": 4,
-  "trabajo": "revision-guardas-corregidas-001",
-  "inicioTrabajo": "2026-12-28T08:57:26.800Z",
-  "timeoutMin": 30,
+  "ultimoTrabajo": "revision-guardas-corregidas-001",
+  "resultadoUltimo": "COMPLETADO",
   "sesion": "e9c66b9f-0bf3-4798-acb9-c3f6a9af2cf2",
   "informeArranque": "coordinacion/staging/INFORME-900.md",
-  "latidoUTC": "2026-12-28T08:57:26.803Z"
+  "latidoUTC": "2026-12-28T08:58:06.482Z"
 }
