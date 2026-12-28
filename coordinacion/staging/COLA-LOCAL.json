@@ -4,12 +4,12 @@
   "rama": "coord/innovae-staging",
   "trabajos": [
     {
-      "id": "protocolo-renovacion-001",
-      "tarea": "coordinacion/staging/TAREA-015.md",
-      "sha256": "dbf82cc6af3cebf45147b46911616ae4f4b35ecd9f14e088007ab0294d6b9dd3",
+      "id": "revision-runtime-ambiguo-001",
+      "tarea": "coordinacion/staging/TAREA-016.md",
+      "sha256": "cd6cf6774dbafb55a5bd5325ada73c29b61a6f77d3f46a7ceb4dce6d57a8c731",
       "estado": "PENDIENTE",
       "alcance": "PREPARACION_LOCAL",
-      "informe": "coordinacion/staging/INFORME-024.md"
+      "informe": "coordinacion/staging/INFORME-025.md"
     }
   ]
 }
